@@ -6,4 +6,9 @@ showNavigation: false
 includeScripts: false
 bodyClass: not-found
 ---
-<main class="container"><h2>{{ portfolio.notFoundPage.heading }}</h2><p>{{ portfolio.notFoundPage.messagePrefix }} <a href="{{ portfolio.notFoundPage.homePath }}">{{ portfolio.notFoundPage.homeLabel }}</a>.</p></main>
+<main class="not-found-page" id="main-content">
+  <p class="error-code">404</p>
+  <p class="section-index">Lost in the archive</p>
+  <h1>{{ portfolio.notFoundPage.heading }}</h1>
+  <p>{{ portfolio.notFoundPage.messagePrefix }} <a class="text-link" href="{{ portfolio.notFoundPage.homePath }}">{{ portfolio.notFoundPage.homeLabel }} <span aria-hidden="true">↗</span></a>.</p>
+</main>

@@ -5,12 +5,18 @@ pageType: resume
 showNavigation: true
 navPrefix: index.html
 activeResume: true
-includeScripts: false
+bodyId: top
+includeScripts: true
 ---
-<main class="container">
-  <h2 class="section-title">{{ portfolio.resumePage.heading }}</h2>
-  <div class="card">
-    <object data="{{ portfolio.site.resumePath }}" type="application/pdf" width="100%" height="800"><p><a class="btn" href="{{ portfolio.site.resumePath }}">{{ portfolio.resumePage.downloadFallback }}</a></p></object>
+<main class="shell resume-page" id="main-content">
+  <header class="page-heading">
+    <p class="section-index">Curriculum Vitae</p>
+    <h1>{{ portfolio.resumePage.heading }}</h1>
+    <p>A complete view of my academic background, engineering experience, research, and technical work.</p>
+    <a class="button button-primary" href="{{ portfolio.site.resumePath }}" download>Download PDF <span aria-hidden="true">↓</span></a>
+  </header>
+  <div class="resume-frame card">
+    <object data="{{ portfolio.site.resumePath }}" type="application/pdf" width="100%" height="900"><p><a class="button button-primary" href="{{ portfolio.site.resumePath }}">{{ portfolio.resumePage.downloadFallback }}</a></p></object>
   </div>
 </main>
 {% set footerVariant = "resume" %}

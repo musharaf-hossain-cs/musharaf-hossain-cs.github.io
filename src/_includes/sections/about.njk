@@ -1,18 +1,33 @@
-<header class="hero container hero-split" id="about">
-  <div>
-    <span class="badge">{{ portfolio.about.badge }}</span>
-    <h2>{{ portfolio.about.heading }}</h2>
-    <p style="text-align: justify;">
-      {% for paragraph in portfolio.about.paragraphs %}{{ paragraph.html | safe }}{% if not loop.last %}<br><br>{% endif %}{% endfor %}
-    </p>
+<section class="hero shell" id="top" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow"><span></span>{{ portfolio.about.badge }}</p>
+    <h1 id="hero-title">{{ portfolio.about.heading }}</h1>
+    <div class="hero-intro">{{ portfolio.about.paragraphs[0].html | safe }}</div>
 
-    <div class="kv">
-      <span>📧 {{ portfolio.site.email }}</span>
-      <span>📞 {{ portfolio.site.phone }}</span>
+    <details class="hero-more">
+      <summary>More about my work and research</summary>
+      <div class="hero-more-copy">
+        {% for paragraph in portfolio.about.paragraphs %}
+          {% if not loop.first %}<p>{{ paragraph.html | safe }}</p>{% endif %}
+        {% endfor %}
+      </div>
+    </details>
+
+    <div class="hero-actions">
+      <a class="button button-primary" href="#research">Explore my research <span aria-hidden="true">↘</span></a>
+      <a class="button button-quiet" href="mailto:{{ portfolio.site.email }}">Start a conversation</a>
     </div>
+
+    <dl class="hero-contact" aria-label="Contact details">
+      <div><dt>Email</dt><dd><a href="mailto:{{ portfolio.site.email }}">{{ portfolio.site.email }}</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:{{ portfolio.site.phone | replace(' ', '') }}">{{ portfolio.site.phone }}</a></dd></div>
+    </dl>
   </div>
 
-  <div class="hero-photo">
-    <img src="{{ portfolio.site.profileImage }}" alt="Profile photo">
-  </div>
-</header>
+  <figure class="hero-portrait">
+    <div class="portrait-frame">
+      <img src="{{ portfolio.site.profileImage }}" alt="Portrait of {{ portfolio.site.name }}" width="1693" height="1693">
+    </div>
+    <figcaption><span>Based in Dhaka</span><span>Open to research collaboration</span></figcaption>
+  </figure>
+</section>

@@ -1,14 +1,32 @@
-<div class="nav container">
-  <a href="{{ navPrefix }}#top" class="brand">
-    <img src="{{ portfolio.site.brandImage }}" alt="MH">
-    <h1>{{ portfolio.site.name }}</h1>
-  </a>
-  <div class="nav-links">
-    {% for item in portfolio.navigation %}
-      <a href="{{ navPrefix }}{{ item.href }}" class="navlink">{{ item.label }}</a>
-    {% endfor %}
-    <a href="resume.html" class="{% if activeResume %}badge{% else %}navlink{% endif %}">{{ portfolio.navigationActions.resume }}</a>
-    <a href="mailto:{{ portfolio.site.email }}" class="btn secondary">{{ portfolio.navigationActions.email }}</a>
-    <a href="{{ portfolio.site.resumePath }}" class="btn btn-success" target="_blank">{{ portfolio.navigationActions.download }}</a>
-  </div>
-</div>
+<header class="site-header" data-header>
+  <nav class="nav shell" aria-label="Primary navigation">
+    <a href="{{ navPrefix }}#top" class="brand" aria-label="{{ portfolio.site.name }} — home">
+      <span class="brand-mark" aria-hidden="true">MH</span>
+      <span class="brand-copy">
+        <strong>{{ portfolio.site.name }}</strong>
+        <span>Engineer · Researcher</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu>
+      <span class="menu-label">Menu</span>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+
+    <div class="nav-panel" id="nav-panel" data-nav-panel>
+      <div class="nav-links">
+        {% for item in portfolio.navigation %}
+          <a href="{{ navPrefix }}{{ item.href }}" class="navlink">{{ item.label }}</a>
+        {% endfor %}
+        <a href="resume.html" class="navlink{% if activeResume %} is-active{% endif %}"{% if activeResume %} aria-current="page"{% endif %}>{{ portfolio.navigationActions.resume }}</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" data-theme-toggle>
+          <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb"></span></span>
+        </button>
+        <a href="mailto:{{ portfolio.site.email }}" class="nav-email">{{ portfolio.navigationActions.email }}</a>
+        <a href="{{ portfolio.site.resumePath }}" class="button button-primary" target="_blank" rel="noopener">{{ portfolio.navigationActions.download }}</a>
+      </div>
+    </div>
+  </nav>
+</header>

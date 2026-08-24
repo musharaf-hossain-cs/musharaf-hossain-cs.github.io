@@ -1,9 +1,22 @@
-<h2 class="section-title section-anchor" id="projects">{{ portfolio.sectionHeadings.projects }}</h2>
-<div class="grid grid-2">
-  {% for project in portfolio.projects %}
-    <div class="card">
-      <h3>{{ project.title }}</h3><span class="badge">{{ project.technologies | join(", ") }}</span>
-      <p>{{ project.description }}</p>
+<section class="portfolio-section projects-section" id="projects" aria-labelledby="projects-title">
+  <header class="section-heading">
+    <p class="section-index">04 / Projects</p>
+    <div>
+      <h2 id="projects-title">{{ portfolio.sectionHeadings.projects }}</h2>
+      <p>Applied systems spanning product engineering, deep learning, networking, and commerce.</p>
     </div>
-  {% endfor %}
-</div>
+  </header>
+
+  <div class="project-grid">
+    {% for project in portfolio.projects %}
+      <article class="project-card card reveal">
+        <div class="project-topline"><span>Project / 0{{ loop.index }}</span><span aria-hidden="true">↗</span></div>
+        <h3>{{ project.title }}</h3>
+        <p class="card-description">{{ project.description }}</p>
+        <ul class="tag-list" aria-label="Technologies">
+          {% for technology in project.technologies %}<li>{{ technology }}</li>{% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
+  </div>
+</section>

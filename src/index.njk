@@ -5,16 +5,15 @@ pageType: home
 showNavigation: true
 navPrefix: ""
 activeResume: false
-bodyId: top
 includeScripts: true
 ---
 {% include "sections/about.njk" %}
 
-<main class="container">
-  {% include "sections/education.njk" %}
+<main class="shell main-content" id="main-content">
   {% include "sections/research.njk" %}
   {% include "sections/experience.njk" %}
   {% include "sections/projects.njk" %}
+  {% include "sections/education.njk" %}
   {% include "sections/skills.njk" %}
   {% include "sections/awards.njk" %}
 </main>

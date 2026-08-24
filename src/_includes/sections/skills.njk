@@ -1,11 +1,18 @@
-<h2 class="section-title section-anchor" id="skills">{{ portfolio.sectionHeadings.skills }}</h2>
-<div class="card">
-  <table class="table">
+<section class="portfolio-section skills-section" id="skills" aria-labelledby="skills-title">
+  <header class="section-heading">
+    <p class="section-index">06 / Capabilities</p>
+    <div>
+      <h2 id="skills-title">{{ portfolio.sectionHeadings.skills }}</h2>
+      <p>A practical toolkit for product delivery, research prototyping, and cloud operations.</p>
+    </div>
+  </header>
+
+  <div class="skills-grid">
     {% for skill in portfolio.skills %}
-      <tr>
-        <th>{{ skill.category }}</th>
-        <td>{{ skill.values | join(", ") }}</td>
-      </tr>
+      <article class="skill-group reveal">
+        <h3>{{ skill.category }}</h3>
+        <p>{{ skill.values | join(" · ") }}</p>
+      </article>
     {% endfor %}
-  </table>
-</div>
+  </div>
+</section>

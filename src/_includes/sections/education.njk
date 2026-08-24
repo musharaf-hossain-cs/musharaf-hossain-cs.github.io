@@ -1,16 +1,26 @@
-<h2 class="section-title section-anchor" id="education">{{ portfolio.sectionHeadings.education }}</h2>
-{% for item in portfolio.education %}
-  <div class="card">
-    <div class="inline-div">
-      <h3 class="inline-left">{{ item.degree }} — {{ item.institution }}</h3>
-      <div class="small inline-right">
-        {{ item.location }} • {{ item.dates }} • CGPA {{ item.cgpa }}
+<section class="portfolio-section education-section" id="education" aria-labelledby="education-title">
+  <header class="section-heading">
+    <p class="section-index">05 / Education</p>
+    <div><h2 id="education-title">{{ portfolio.sectionHeadings.education }}</h2></div>
+  </header>
+
+  {% for item in portfolio.education %}
+    <article class="education-card card reveal">
+      <div class="education-title">
+        <p class="card-context">{{ item.institution }} · {{ item.location }}</p>
+        <h3>{{ item.degree }}</h3>
       </div>
-    </div>
-    <p style="text-align: justify; margin-bottom: 10px;">{{ item.description }}</p>
-    <p class="small"><strong>{{ portfolio.labels.notableCourses }}</strong></p>
-    <div class="kv" style="margin-top: 8px; flex-wrap: wrap;">
-      {% for course in item.courses %}<span class="tag">{{ course }}</span>{% endfor %}
-    </div>
-  </div>
-{% endfor %}
+      <dl class="education-stats">
+        <div><dt>Period</dt><dd>{{ item.dates }}</dd></div>
+        <div><dt>CGPA</dt><dd>{{ item.cgpa }}</dd></div>
+      </dl>
+      <p class="card-description education-description">{{ item.description }}</p>
+      <div class="coursework">
+        <p>{{ portfolio.labels.notableCourses }}</p>
+        <ul class="tag-list">
+          {% for course in item.courses %}<li>{{ course }}</li>{% endfor %}
+        </ul>
+      </div>
+    </article>
+  {% endfor %}
+</section>

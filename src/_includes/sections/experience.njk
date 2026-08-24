@@ -1,23 +1,35 @@
-<h2 class="section-title section-anchor" id="experience">{{ portfolio.sectionHeadings.experience }}</h2>
-
-<div class="timeline single-col">
-  {% for item in portfolio.experience %}
-    <div class="tl-item">
-      <span class="tl-dot"></span>
-      <div class="card">
-        <h3>{{ item.role }} — {{ item.company }}</h3>
-        <div class="small">{{ item.location }} • {{ item.dates }}</div>
-        {% if item.highlights %}
-          <ul class="list">
-            {% for highlight in item.highlights %}<li>{{ highlight }}</li>{% endfor %}
-          </ul>
-        {% endif %}
-        {% if item.summary %}<p style="text-align: justify;">{{ item.summary }}</p>{% endif %}
-        <p class="small" style="text-align: justify; margin-top: 10px;">
-          <strong>{{ portfolio.labels.techStack }}</strong> {{ item.techStack }}
-          {% if item.devOps %}<strong>{{ portfolio.labels.devOps }}</strong> {{ item.devOps }}{% endif %}
-        </p>
-      </div>
+<section class="portfolio-section experience-section" id="experience" aria-labelledby="experience-title">
+  <header class="section-heading">
+    <p class="section-index">03 / Experience</p>
+    <div>
+      <h2 id="experience-title">{{ portfolio.sectionHeadings.experience }}</h2>
+      <p>Building dependable software across cloud-native platforms, enterprise systems, and full-stack products.</p>
     </div>
-  {% endfor %}
-</div>
+  </header>
+
+  <div class="experience-list">
+    {% for item in portfolio.experience %}
+      <article class="experience-item reveal">
+        <div class="experience-meta">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <p>{{ item.dates }}</p>
+          <p>{{ item.location }}</p>
+        </div>
+        <div class="experience-body card">
+          <p class="card-context">{{ item.company }}</p>
+          <h3>{{ item.role }}</h3>
+          {% if item.highlights %}
+            <ul class="impact-list">
+              {% for highlight in item.highlights %}<li>{{ highlight }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+          {% if item.summary %}<p class="card-description">{{ item.summary }}</p>{% endif %}
+          <div class="stack-note">
+            <p><strong>{{ portfolio.labels.techStack }}</strong> {{ item.techStack }}</p>
+            {% if item.devOps %}<p><strong>{{ portfolio.labels.devOps }}</strong> {{ item.devOps }}</p>{% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>

@@ -1,92 +1,134 @@
+const root = document.documentElement;
+const header = document.querySelector("[data-header]");
+const menuButton = document.querySelector("[data-menu]");
+const menuPanel = document.querySelector("[data-nav-panel]");
+const themeButton = document.querySelector("[data-theme-toggle]");
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-// Mobile nav toggle
-document.addEventListener('click', (e)=>{
-  const btn = e.target.closest('[data-menu]');
-  if(btn){
-    document.querySelector('.nav-links').classList.toggle('open');
+function storedTheme() {
+  try {
+    return localStorage.getItem("portfolio-theme");
+  } catch (error) {
+    return null;
+  }
+}
+
+function applyTheme(theme, persist = false) {
+  root.dataset.theme = theme;
+  if (themeButton) {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    themeButton.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+    themeButton.setAttribute("title", `Switch to ${nextTheme} theme`);
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+  }
+  if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#0d131b" : "#f5f2ea");
+  if (persist) {
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch (error) {
+      // The selected theme remains active when storage is unavailable.
+    }
+  }
+}
+
+applyTheme(root.dataset.theme || (systemTheme.matches ? "dark" : "light"));
+
+themeButton?.addEventListener("click", () => {
+  applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+});
+
+systemTheme.addEventListener("change", (event) => {
+  if (!storedTheme()) applyTheme(event.matches ? "dark" : "light");
+});
+
+function setMenu(open) {
+  if (!menuButton || !menuPanel) return;
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuPanel.classList.toggle("open", open);
+  const label = menuButton.querySelector(".menu-label");
+  if (label) label.textContent = open ? "Close" : "Menu";
+}
+
+menuButton?.addEventListener("click", () => {
+  setMenu(menuButton.getAttribute("aria-expanded") !== "true");
+});
+
+menuPanel?.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    setMenu(false);
+    menuButton?.focus();
   }
 });
 
+document.addEventListener("click", (event) => {
+  if (menuPanel?.classList.contains("open") && !event.target.closest(".nav")) setMenu(false);
+});
 
-// Smooth anchor scrolling with header offset
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click', (e)=>{
-    const id = a.getAttribute('href').slice(1);
-    const el = document.getElementById(id);
-    if(el){
-      e.preventDefault();
-      const y = el.getBoundingClientRect().top + window.scrollY - 72;
-      window.scrollTo({top: y, behavior: 'smooth'});
-      history.pushState(null, '', '#' + id);
-    }
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 900) setMenu(false);
+}, { passive: true });
+
+const localAnchorLinks = [...document.querySelectorAll('a[href^="#"]')];
+localAnchorLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const id = link.getAttribute("href").slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+    history.pushState(null, "", `#${id}`);
   });
 });
 
+const trackedLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+const trackedSections = trackedLinks
+  .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+  .filter(Boolean);
 
-// ---- Scroll Spy (highlights active nav link as you scroll) ----
-(function () {
-  const ACTIVE_CLASS = 'badge';
-  const headerEl = document.querySelector('.nav'); // sticky header
-  const headerH = () => (headerEl ? headerEl.offsetHeight : 72);
+function updateNavigation() {
+  header?.classList.toggle("is-scrolled", window.scrollY > 12);
+  if (!trackedSections.length) return;
 
-  // 👇 your actual section IDs
-  const sectionIds = ['top', 'research', 'experience', 'projects', 'skills'];
+  const marker = window.scrollY + (header?.offsetHeight || 80) + 220;
+  let activeId = trackedSections[0].id;
+  trackedSections.forEach((section) => {
+    if (section.offsetTop <= marker) activeId = section.id;
+  });
 
-  const sections = sectionIds
-    .map(id => document.getElementById(id))
-    .filter(Boolean);
+  trackedLinks.forEach((link) => {
+    const isActive = link.getAttribute("href") === `#${activeId}`;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
 
-  const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'))
-    .filter(a => sectionIds.includes(a.getAttribute('href').slice(1)));
+let scrollFrame;
+window.addEventListener("scroll", () => {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    updateNavigation();
+    scrollFrame = null;
+  });
+}, { passive: true });
 
-  const linkById = new Map(
-    links.map(a => [a.getAttribute('href').slice(1), a])
-  );
+updateNavigation();
 
-  function setActive(id) {
-    links.forEach(a => a.classList.remove(ACTIVE_CLASS));
-    const l = linkById.get(id);
-    if (l) l.classList.add(ACTIVE_CLASS);
-  }
-
-  function computeActiveId() {
-    const y = window.scrollY + headerH() + 100;
-    let current = sectionIds[0];
-    for (const s of sections) {
-      const top = s.getBoundingClientRect().top + window.scrollY;
-      if (top <= y) current = s.id; else break;
-    }
-    return current;
-  }
-
-  let ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      setActive(computeActiveId());
-      ticking = false;
+const revealItems = [...document.querySelectorAll(".reveal")];
+if (revealItems.length && !reducedMotion.matches && "IntersectionObserver" in window) {
+  root.classList.add("reveal-ready");
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
     });
-  }
-
-  links.forEach(a => {
-    a.addEventListener('click', () => setActive(a.getAttribute('href').slice(1)));
-  });
-
-  ['scroll', 'resize'].forEach(ev =>
-    window.addEventListener(ev, onScroll, { passive: true })
-  );
-
-  window.addEventListener('load', () => {
-    const hash = location.hash.replace('#', '');
-    if (sectionIds.includes(hash)) setActive(hash);
-    else setActive(computeActiveId());
-  });
-
-  window.addEventListener('hashchange', () => {
-    const hash = location.hash.replace('#', '');
-    if (sectionIds.includes(hash)) setActive(hash);
-  });
-
-  setActive(computeActiveId());
-})();
+  }, { rootMargin: "0px 0px -8%", threshold: 0.08 });
+  revealItems.forEach((item) => revealObserver.observe(item));
+}

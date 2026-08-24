@@ -4,11 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if pageType == "resume" %}{{ portfolio.resumePage.title }}{% elif pageType == "notFound" %}{{ portfolio.notFoundPage.title }}{% else %}{{ portfolio.site.title }}{% endif %}</title>
+  {% if pageType == "resume" %}
+    {% set pageTitle = portfolio.resumePage.title %}
+    {% set pageDescription = "Resume of Md. Musharaf Hossain — software engineer, researcher, and BUET CSE graduate." %}
+    {% set pageUrl = "https://musharaf-hossain-cs.github.io/resume.html" %}
+  {% elif pageType == "notFound" %}
+    {% set pageTitle = portfolio.notFoundPage.title %}
+    {% set pageDescription = portfolio.site.description %}
+    {% set pageUrl = "https://musharaf-hossain-cs.github.io/404.html" %}
+  {% else %}
+    {% set pageTitle = portfolio.site.title %}
+    {% set pageDescription = portfolio.site.description %}
+    {% set pageUrl = "https://musharaf-hossain-cs.github.io/" %}
+  {% endif %}
+  <meta name="description" content="{{ pageDescription }}">
+  <link rel="canonical" href="{{ pageUrl }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ portfolio.site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ pageUrl }}">
+  <meta property="og:image" content="https://musharaf-hossain-cs.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="Md. Musharaf Hossain — Software Engineer and Researcher">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ pageTitle }}">
+  <meta name="twitter:description" content="{{ pageDescription }}">
+  <meta name="twitter:image" content="https://musharaf-hossain-cs.github.io/assets/img/og.png">
+  {% if pageType == "notFound" %}<meta name="robots" content="noindex">{% endif %}
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("portfolio-theme");
+        var systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = savedTheme || systemTheme;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
   <link rel="icon" href="{{ portfolio.site.favicon }}" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
-  {% if pageType == "home" %}<meta name="description" content="{{ portfolio.site.description }}">{% endif %}
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f2ea">
 </head>
 <body{% if bodyId %} id="{{ bodyId }}"{% endif %}{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   {% if showNavigation %}{% include "components/navigation.njk" %}{% endif %}
   {{ content | safe }}
   {% if includeScripts %}<script src="assets/js/app.js"></script>{% endif %}

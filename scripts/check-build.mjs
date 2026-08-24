@@ -18,7 +18,8 @@ const expectedFiles = [
   "assets/img/favicon.jpg",
   "assets/img/favicon.svg",
   "assets/img/profile.jpg",
-  "assets/img/profile.svg"
+  "assets/img/profile.svg",
+  "assets/img/og.png"
 ];
 
 await Promise.all(expectedFiles.map((file) => access(path.join(outputDirectory, file))));
@@ -34,7 +35,7 @@ for (const htmlFile of htmlFiles) {
 
   const references = [...html.matchAll(/(?:href|src|data)="([^"]+)"/g)].map((match) => match[1]);
   for (const reference of references) {
-    if (/^(?:https?:|mailto:|#)/.test(reference)) continue;
+    if (/^(?:https?:|mailto:|tel:|#)/.test(reference)) continue;
     const withoutFragment = reference.split("#", 1)[0];
     if (!withoutFragment) continue;
     const target = withoutFragment.startsWith("/")
