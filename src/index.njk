@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+permalink: index.html
+pageType: home
+showNavigation: true
+navPrefix: ""
+activeResume: false
+bodyId: top
+includeScripts: true
+---
+{% include "sections/about.njk" %}
+
+<main class="container">
+  {% include "sections/education.njk" %}
+  {% include "sections/research.njk" %}
+  {% include "sections/experience.njk" %}
+  {% include "sections/projects.njk" %}
+  {% include "sections/skills.njk" %}
+  {% include "sections/awards.njk" %}
+</main>
+
+{% set footerVariant = "home" %}
+{% include "components/footer.njk" %}

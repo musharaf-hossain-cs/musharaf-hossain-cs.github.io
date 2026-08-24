@@ -1,0 +1,23 @@
+<h2 class="section-title section-anchor" id="experience">{{ portfolio.sectionHeadings.experience }}</h2>
+
+<div class="timeline single-col">
+  {% for item in portfolio.experience %}
+    <div class="tl-item">
+      <span class="tl-dot"></span>
+      <div class="card">
+        <h3>{{ item.role }} — {{ item.company }}</h3>
+        <div class="small">{{ item.location }} • {{ item.dates }}</div>
+        {% if item.highlights %}
+          <ul class="list">
+            {% for highlight in item.highlights %}<li>{{ highlight }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        {% if item.summary %}<p style="text-align: justify;">{{ item.summary }}</p>{% endif %}
+        <p class="small" style="text-align: justify; margin-top: 10px;">
+          <strong>{{ portfolio.labels.techStack }}</strong> {{ item.techStack }}
+          {% if item.devOps %}<strong>{{ portfolio.labels.devOps }}</strong> {{ item.devOps }}{% endif %}
+        </p>
+      </div>
+    </div>
+  {% endfor %}
+</div>

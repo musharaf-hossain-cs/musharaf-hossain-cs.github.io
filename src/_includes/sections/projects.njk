@@ -1,0 +1,9 @@
+<h2 class="section-title section-anchor" id="projects">{{ portfolio.sectionHeadings.projects }}</h2>
+<div class="grid grid-2">
+  {% for project in portfolio.projects %}
+    <div class="card">
+      <h3>{{ project.title }}</h3><span class="badge">{{ project.technologies | join(", ") }}</span>
+      <p>{{ project.description }}</p>
+    </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,18 @@
+<header class="hero container hero-split" id="about">
+  <div>
+    <span class="badge">{{ portfolio.about.badge }}</span>
+    <h2>{{ portfolio.about.heading }}</h2>
+    <p style="text-align: justify;">
+      {% for paragraph in portfolio.about.paragraphs %}{{ paragraph.html | safe }}{% if not loop.last %}<br><br>{% endif %}{% endfor %}
+    </p>
+
+    <div class="kv">
+      <span>📧 {{ portfolio.site.email }}</span>
+      <span>📞 {{ portfolio.site.phone }}</span>
+    </div>
+  </div>
+
+  <div class="hero-photo">
+    <img src="{{ portfolio.site.profileImage }}" alt="Profile photo">
+  </div>
+</header>

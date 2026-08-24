@@ -1,0 +1,16 @@
+<h2 class="section-title section-anchor" id="education">{{ portfolio.sectionHeadings.education }}</h2>
+{% for item in portfolio.education %}
+  <div class="card">
+    <div class="inline-div">
+      <h3 class="inline-left">{{ item.degree }} — {{ item.institution }}</h3>
+      <div class="small inline-right">
+        {{ item.location }} • {{ item.dates }} • CGPA {{ item.cgpa }}
+      </div>
+    </div>
+    <p style="text-align: justify; margin-bottom: 10px;">{{ item.description }}</p>
+    <p class="small"><strong>{{ portfolio.labels.notableCourses }}</strong></p>
+    <div class="kv" style="margin-top: 8px; flex-wrap: wrap;">
+      {% for course in item.courses %}<span class="tag">{{ course }}</span>{% endfor %}
+    </div>
+  </div>
+{% endfor %}

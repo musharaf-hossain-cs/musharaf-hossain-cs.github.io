@@ -1,0 +1,11 @@
+<h2 class="section-title section-anchor" id="skills">{{ portfolio.sectionHeadings.skills }}</h2>
+<div class="card">
+  <table class="table">
+    {% for skill in portfolio.skills %}
+      <tr>
+        <th>{{ skill.category }}</th>
+        <td>{{ skill.values | join(", ") }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>

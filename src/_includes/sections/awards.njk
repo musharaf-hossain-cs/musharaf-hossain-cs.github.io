@@ -1,0 +1,11 @@
+<h2 class="section-title section-anchor" id="awards">{{ portfolio.sectionHeadings.awards }}</h2>
+<div class="card">
+  <ul class="list">
+    {% for award in portfolio.awards %}
+      <li>
+        {{ award.title }}
+        <p class="small">{{ award.description }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

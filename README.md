@@ -1,40 +1,69 @@
 # Md. Musharaf Hossain — Personal Website
 
-A fast, modern, no-build static portfolio you can deploy to **GitHub Pages** in minutes.
+A data-driven static portfolio built with [Eleventy](https://www.11ty.dev/) and deployed to GitHub Pages.
 
-## 🚀 Quick Deploy (User site)
-1. Create a GitHub account (if you don't have one).
-2. Create a new **public** repository named: `YOUR-USERNAME.github.io` (replace with your actual GitHub username).
-3. Upload the contents of this folder (keep the structure as-is).
-4. GitHub Pages will serve it automatically at `https://YOUR-USERNAME.github.io`.
+## Edit portfolio content
 
-> If you prefer a project site (on a subpath), name the repo anything and enable Pages from **Settings → Pages → Deploy from branch** (default branch).
+All text and lists live in one file:
 
-## 🛠 Edit your details
-- Update LinkedIn/GitHub links in the top nav (they are placeholders).
-- Replace or edit `resume.pdf` as needed.
-- Add screenshots to `assets/img/` and reference them in your pages.
-- Customize colors in `assets/css/style.css` (`:root` variables).
-
-## 📁 Structure
+```text
+src/_data/portfolio.json
 ```
+
+Edit the relevant array to add, remove, or reorder education, research, experience, projects, skills, or awards. Array order is the order shown on the website.
+
+Examples:
+
+- Add a project by copying one object inside `projects` and changing its values.
+- Add a job inside `experience`; use `highlights` for bullet points or `summary` for a paragraph.
+- Change contact details, profile image paths, and resume paths inside `site`.
+- The `about.paragraphs[].html` fields support only `<strong>` and `<em>` for the formatting already used by the design.
+
+Run `npm run validate` after editing. It checks the JSON structure, supported rich-text tags, and referenced files before deployment.
+
+## Local development
+
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+npm run serve
+```
+
+The local site is available at `http://localhost:8080`. For a production check:
+
+```bash
+npm test
+```
+
+Generated files are written to `_site/` and are intentionally not committed.
+
+## Project structure
+
+```text
 .
-├─ index.html
-├─ projects.html
-├─ research.html
-├─ resume.html
-├─ resume.pdf
-├─ assets/
-│  ├─ css/style.css
-│  ├─ js/app.js
-│  └─ img/favicon.svg
-└─ 404.html
+├─ .github/workflows/pages.yml      # GitHub Pages build and deployment
+├─ schema/portfolio.schema.json     # Editable-content contract
+├─ scripts/                         # Content and generated-site checks
+├─ src/
+│  ├─ _data/portfolio.json          # Edit portfolio text and lists here
+│  ├─ _includes/
+│  │  ├─ components/                # Shared navigation and footer
+│  │  ├─ layouts/                   # Shared HTML shell
+│  │  └─ sections/                  # Portfolio section templates
+│  ├─ assets/                       # CSS, JavaScript, images, and vendor files
+│  ├─ documents/                    # Resume PDFs
+│  ├─ index.njk
+│  ├─ resume.njk
+│  └─ 404.njk
+├─ eleventy.config.js
+└─ package.json
 ```
 
-## ✨ Features
-- Mobile-friendly, accessible, and fast (pure HTML/CSS/JS).
-- Easy to extend with blog posts or a JSON-backed projects list.
-- Works with either **User** or **Project** GitHub Pages.
+## GitHub Pages
 
-## 🔒 Privacy
-- Email and phone are visible on the site. Remove them in `index.html` if you prefer not to publish.
+This repository is a GitHub user site (`musharaf-hossain-cs.github.io`), so generated URLs use the site root. The workflow builds and deploys `_site/` whenever `main` is updated.
+
+Before the first workflow deployment, select **Settings → Pages → Build and deployment → Source → GitHub Actions** in the repository settings.
+
+The resume remains publicly available at `/musharaf_resume.pdf`; the secondary work CV remains at `/cv-musharaf-work.pdf`.

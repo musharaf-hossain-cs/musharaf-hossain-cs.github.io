@@ -1,0 +1,190 @@
+{
+  "site": {
+    "name": "Md. Musharaf Hossain",
+    "title": "Md. Musharaf Hossain • Portfolio",
+    "description": "Portfolio of Md. Musharaf Hossain: Software Engineer in Dhaka, Bangladesh. Interests: Machine Learning, Computer Security.",
+    "email": "musharaf.hossain.cs@gmail.com",
+    "phone": "+8801782938071",
+    "favicon": "assets/img/favicon.svg",
+    "brandImage": "assets/img/favicon.jpg",
+    "profileImage": "assets/img/profile.jpg",
+    "resumePath": "musharaf_resume.pdf",
+    "workCvPath": "cv-musharaf-work.pdf"
+  },
+  "sectionHeadings": {
+    "education": "Education",
+    "research": "Research Experience",
+    "experience": "Work Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "awards": "Honors & Awards"
+  },
+  "labels": {
+    "notableCourses": "Some Notable Courses:",
+    "publication": "Publication:",
+    "techStack": "Tech Stack:",
+    "devOps": "DevOps:"
+  },
+  "resumePage": {
+    "title": "Resume — Md. Musharaf Hossain",
+    "heading": "Resume",
+    "downloadFallback": "Download resume"
+  },
+  "notFoundPage": {
+    "title": "Not Found",
+    "heading": "Page not found.",
+    "messagePrefix": "Take me",
+    "homeLabel": "home",
+    "homePath": "/index.html"
+  },
+  "navigation": [
+    { "label": "About Me", "href": "#top" },
+    { "label": "Research", "href": "#research" },
+    { "label": "Work", "href": "#experience" },
+    { "label": "Projects", "href": "#projects" },
+    { "label": "Skills", "href": "#skills" }
+  ],
+  "navigationActions": {
+    "resume": "Resume",
+    "email": "Email",
+    "download": "Download CV"
+  },
+  "about": {
+    "badge": "Software Engineer • Researcher • BUET CSE Graduate",
+    "heading": "Hi, I'm Md. Musharaf Hossain.",
+    "paragraphs": [
+      {
+        "html": "I am a Software Engineer at ReliSource Technologies Ltd., where I design and develop scalable, cloud-native systems within the Microsoft Azure ecosystem. My experience spans full-stack development, distributed event-driven architectures, and DevOps automation using modern .NET and Azure technologies."
+      },
+      {
+        "html": "Alongside my professional work, I am passionate about research in <strong>AI in Software Engineering</strong> and <strong>Computer Security</strong>, with projects focusing on <em>AI-driven software automation</em> and <em>intelligent debugging systems</em>. I have also explored <em>Machine Learning</em> and <em>Facial Recognition</em>, with peer-reviewed publications at international venues."
+      },
+      {
+        "html": "I aim to pursue a Ph.D. to advance research at the intersection of <strong>Artificial Intelligence</strong> and <strong>Software Engineering</strong> or <strong>Computer Security</strong>, building on my academic foundation and industry experience to contribute to dependable and efficient software development practices."
+      }
+    ]
+  },
+  "education": [
+    {
+      "degree": "B.Sc. in CSE",
+      "institution": "BUET",
+      "location": "Dhaka, Bangladesh",
+      "dates": "Apr 2018 – May 2023",
+      "cgpa": "3.80/4.00",
+      "description": "Completed my Bachelor’s in Computer Science and Engineering from the Bangladesh University of Engineering and Technology (BUET), where I built a strong foundation in computer systems, algorithms, and applied machine learning. My coursework and research experiences helped develop both theoretical depth and practical problem-solving skills across core areas of computing.",
+      "courses": [
+        "Machine Learning",
+        "Computer Security",
+        "Computer Networks",
+        "Introduction to Bioinformatics",
+        "Computer Architecture",
+        "Microprocessors",
+        "Microcontrollers & Embedded Systems",
+        "Compiler Design",
+        "Operating Systems",
+        "Theory of Computation",
+        "Performance Database Systems",
+        "Data Structures and Algorithms"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "title": "Role-Based LLM Agents for Automated Software Engineering",
+      "context": "Qatar Computing Research Institute (QCRI)",
+      "description": "This research at the Qatar Computing Research Institute (QCRI) explores large language model (LLM)–driven autonomous agents for automated software debugging and repair. The project evaluates frameworks such as OpenHands and Agentless on the SWE-bench benchmark. A novel multi-phase agentic pipeline with reproduction, feedback, and role-switching mechanisms achieved a 67.5% resolution rate on 200 real-world issues using the Qwen3-Coder model. The study contributes toward building scalable and reproducible agent-based software engineering workflows."
+    },
+    {
+      "title": "Effect of Smile on Facial Landmark Based Face Recognition",
+      "context": "IEEE SMC 2023 • Oahu, Hawaii",
+      "description": "This research is about investigating the impact of smiles on facial landmark-based face recognition accuracy, particularly using traditional machine learning techniques. The study proposes some novel smile-based features to recognize smiling faces. It also demonstrates the performance of face recognition system in recognition of smiling faces using various machine learning classifiers.",
+      "publication": {
+        "citation": "S. Dey, M. M. Hossain, A. M. Hasan, A. Rahman, T. Tarin, “Effect of Smile on Facial Landmark Based Face Recognition,”",
+        "venue": "Proceedings of the 2023 IEEE Systems, Man, and Cybernetics (SMC)",
+        "details": "Oahu, Hawaii, October 2023.",
+        "doi": "10.1109/SMC53992.2023.10394510",
+        "url": "https://doi.org/10.1109/SMC53992.2023.10394510"
+      }
+    },
+    {
+      "title": "TroBot: Trojan Attack Using Chatbot",
+      "context": "Cybersecurity Study",
+      "description": "This controlled cybersecurity study examines installer-based social engineering threats targeting AI chatbot users. Implemented a Nim-compiled reverse-shell payload within a functional chatbot installer and evaluated its stealth in a virtualized Windows sandbox. Results showed successful evasion of Windows Defender and stable remote persistence via Task Scheduler. The research highlights vulnerabilities in trusted installation processes and provides insights for mitigating chatbot-themed malware risks.",
+      "contextAlignRight": true
+    }
+  ],
+  "experience": [
+    {
+      "role": "Software Engineer",
+      "company": "ReliSource Technologies Ltd.",
+      "location": "Dhaka, Bangladesh",
+      "dates": "Apr 2024 – Present",
+      "highlights": [
+        "Develop, enhance, and maintain multiple enterprise-level solutions in the Microsoft ecosystem.",
+        "Design and implement .NET Web APIs, Azure Function Apps, and full-stack ASP.NET Core MVC applications.",
+        "Build cloud-native, event-driven architectures using Azure Service Bus and an Event Bus.",
+        "Integrate secure, scalable data layers with Cosmos DB, Azure SQL, and Blob Storage.",
+        "Enable observability with Azure Application Insights and manage secrets via Azure Key Vault.",
+        "Own CI/CD pipelines and deployments via Azure DevOps."
+      ],
+      "techStack": ".NET 8 Web API, ASP.NET Core MVC, Azure Function Apps, Entity Framework, Cosmos DB, Azure SQL, Azure Service Bus, Event Bus, Blob Storage, Azure Key Vault, Application Insights, SQL Server Reporting Services (SSRS).",
+      "devOps": "Microsoft Azure DevOps."
+    },
+    {
+      "role": "Programmer",
+      "company": "Automated ICT System of Grameen Bank",
+      "location": "Dhaka, Bangladesh",
+      "dates": "Jun 2023 – Mar 2024",
+      "summary": "Contributed to an ERP initiative comprising a Microfinance Software Solution (optimizing GB’s microfinance operations) and an HRM Solution (streamlining and automating HR functions).",
+      "techStack": "ASP.NET Core MVC, Entity Framework, MS SQL Server, Windows Forms."
+    }
+  ],
+  "projects": [
+    {
+      "title": "EasyWork: A Software Project Management Tool",
+      "technologies": ["ReactJS", "Django"],
+      "description": "This project aims to create a comprehensive platform for managing projects, tasks, sub-tasks, and milestones. It also features budget estimation by several popular methods including a machine learning approach. Costs and expenses management are also included."
+    },
+    {
+      "title": "Handwritten Text Recognition",
+      "technologies": ["TensorFlow"],
+      "description": "This project focuses on handwritten text recognition, which involves converting handwritten text images into machine-readable text. The objective is to develop a deep learning model using TensorFlow that can accurately recognize and transcribe handwritten text. IAM Handwriting Database is used as Dataset."
+    },
+    {
+      "title": "Retransmission Ambiguity in NS3",
+      "technologies": ["NS3"],
+      "description": "A study to address the retransmission ambiguity problem in network simulations using NS3 and an approach to overcome the problem by modifying the default RTT and RTO estimation mechanisms."
+    },
+    {
+      "title": "EasyShop: Online Shopping Platform",
+      "technologies": ["VueJS", "NodeJS"],
+      "description": "This is an e-commerce platform designed to make online shopping easier, faster and more convenient. It offers different user interfaces for different kinds of users like customers, administrators, delivery partners etc."
+    }
+  ],
+  "skills": [
+    { "category": "Languages", "values": ["C/C++", "C#", "Java", "Python", "JavaScript", "TypeScript", "HTML/CSS", "Assembly", "LaTeX"] },
+    { "category": "Frameworks", "values": [".NET", "Entity Framework", "ReactJS", "VueJS", "NodeJS", "Django", "Bootstrap", "jQuery"] },
+    { "category": "Cloud & DevOps", "values": ["Azure DevOps", "Azure Service Bus", "Event Bus", "Azure Key Vault", "Application Insights", "Blob Storage"] },
+    { "category": "Databases", "values": ["Azure SQL", "MS SQL Server", "Cosmos DB", "Oracle Database", "MySQL"] },
+    { "category": "Libraries", "values": ["scikit-learn", "Pandas", "Matplotlib"] },
+    { "category": "Misc", "values": ["Git", "Docker", "Shell Scripting", "IIS Server", "SSRS", "REST APIs", "Microsoft Office"] }
+  ],
+  "awards": [
+    {
+      "title": "Dean’s List Scholarship (2018, 2019)",
+      "description": "Scholarship granted to undergraduate students each year for their academic excellence."
+    },
+    {
+      "title": "University Merit & University Stipend (multiple semesters)",
+      "description": "Scholarship granted to undergraduate students each semester for their academic excellence."
+    },
+    {
+      "title": "Dhaka Board Talent Pool Scholarship (JSC, SSC)",
+      "description": "Scholarships granted for outstanding performance in the respective board exams."
+    }
+  ],
+  "footer": {
+    "home": "© Md. Musharaf Hossain — Built with 💻 & ☕",
+    "resume": "© Md. Musharaf Hossain"
+  }
+}

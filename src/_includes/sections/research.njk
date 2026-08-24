@@ -1,0 +1,23 @@
+<h2 class="section-title section-anchor" id="research">{{ portfolio.sectionHeadings.research }}</h2>
+<div class="">
+  {% for item in portfolio.research %}
+    <div class="card">
+      <div class="inline-div">
+        <h3 class="inline-left">{{ item.title }}</h3>
+        <div class="small inline-right"{% if item.contextAlignRight %} style="text-align: right;"{% endif %}>
+          {{ item.context }}
+        </div>
+      </div>
+      <p style="text-align: justify;">{{ item.description }}</p>
+
+      {% if item.publication %}
+        <p class="small" style="text-align: justify; margin-top: 8px;">
+          <strong>{{ portfolio.labels.publication }}</strong> {{ item.publication.citation }}
+          <em>{{ item.publication.venue }}</em>, {{ item.publication.details }}
+          DOI: <a href="{{ item.publication.url }}" target="_blank">{{ item.publication.doi }}</a>
+        </p>
+      {% endif %}
+    </div>
+    {% if not loop.last %}<br>{% endif %}
+  {% endfor %}
+</div>

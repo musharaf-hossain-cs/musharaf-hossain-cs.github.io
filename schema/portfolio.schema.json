@@ -1,0 +1,237 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://musharaf-hossain-cs.github.io/schema/portfolio.schema.json",
+  "title": "Portfolio content",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["site", "sectionHeadings", "labels", "resumePage", "notFoundPage", "navigation", "navigationActions", "about", "education", "research", "experience", "projects", "skills", "awards", "footer"],
+  "properties": {
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "title", "description", "email", "phone", "favicon", "brandImage", "profileImage", "resumePath", "workCvPath"],
+      "properties": {
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "description": { "$ref": "#/$defs/nonEmptyString" },
+        "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+        "phone": { "$ref": "#/$defs/nonEmptyString" },
+        "favicon": { "$ref": "#/$defs/publicPath" },
+        "brandImage": { "$ref": "#/$defs/publicPath" },
+        "profileImage": { "$ref": "#/$defs/publicPath" },
+        "resumePath": { "$ref": "#/$defs/publicPath" },
+        "workCvPath": { "$ref": "#/$defs/publicPath" }
+      }
+    },
+    "sectionHeadings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["education", "research", "experience", "projects", "skills", "awards"],
+      "properties": {
+        "education": { "$ref": "#/$defs/nonEmptyString" },
+        "research": { "$ref": "#/$defs/nonEmptyString" },
+        "experience": { "$ref": "#/$defs/nonEmptyString" },
+        "projects": { "$ref": "#/$defs/nonEmptyString" },
+        "skills": { "$ref": "#/$defs/nonEmptyString" },
+        "awards": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["notableCourses", "publication", "techStack", "devOps"],
+      "properties": {
+        "notableCourses": { "$ref": "#/$defs/nonEmptyString" },
+        "publication": { "$ref": "#/$defs/nonEmptyString" },
+        "techStack": { "$ref": "#/$defs/nonEmptyString" },
+        "devOps": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "resumePage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "heading", "downloadFallback"],
+      "properties": {
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "heading": { "$ref": "#/$defs/nonEmptyString" },
+        "downloadFallback": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "notFoundPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "heading", "messagePrefix", "homeLabel", "homePath"],
+      "properties": {
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "heading": { "$ref": "#/$defs/nonEmptyString" },
+        "messagePrefix": { "$ref": "#/$defs/nonEmptyString" },
+        "homeLabel": { "$ref": "#/$defs/nonEmptyString" },
+        "homePath": { "type": "string", "pattern": "^/" }
+      }
+    },
+    "navigation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "href"],
+        "properties": {
+          "label": { "$ref": "#/$defs/nonEmptyString" },
+          "href": { "type": "string", "pattern": "^#[A-Za-z][A-Za-z0-9_-]*$" }
+        }
+      }
+    },
+    "navigationActions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resume", "email", "download"],
+      "properties": {
+        "resume": { "$ref": "#/$defs/nonEmptyString" },
+        "email": { "$ref": "#/$defs/nonEmptyString" },
+        "download": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["badge", "heading", "paragraphs"],
+      "properties": {
+        "badge": { "$ref": "#/$defs/nonEmptyString" },
+        "heading": { "$ref": "#/$defs/nonEmptyString" },
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["html"],
+            "properties": { "html": { "$ref": "#/$defs/nonEmptyString" } }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["degree", "institution", "location", "dates", "cgpa", "description", "courses"],
+        "properties": {
+          "degree": { "$ref": "#/$defs/nonEmptyString" },
+          "institution": { "$ref": "#/$defs/nonEmptyString" },
+          "location": { "$ref": "#/$defs/nonEmptyString" },
+          "dates": { "$ref": "#/$defs/nonEmptyString" },
+          "cgpa": { "$ref": "#/$defs/nonEmptyString" },
+          "description": { "$ref": "#/$defs/nonEmptyString" },
+          "courses": { "$ref": "#/$defs/stringList" }
+        }
+      }
+    },
+    "research": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "context", "description"],
+        "properties": {
+          "title": { "$ref": "#/$defs/nonEmptyString" },
+          "context": { "$ref": "#/$defs/nonEmptyString" },
+          "description": { "$ref": "#/$defs/nonEmptyString" },
+          "contextAlignRight": { "type": "boolean" },
+          "publication": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["citation", "venue", "details", "doi", "url"],
+            "properties": {
+              "citation": { "$ref": "#/$defs/nonEmptyString" },
+              "venue": { "$ref": "#/$defs/nonEmptyString" },
+              "details": { "$ref": "#/$defs/nonEmptyString" },
+              "doi": { "$ref": "#/$defs/nonEmptyString" },
+              "url": { "type": "string", "pattern": "^https://" }
+            }
+          }
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "company", "location", "dates", "techStack"],
+        "properties": {
+          "role": { "$ref": "#/$defs/nonEmptyString" },
+          "company": { "$ref": "#/$defs/nonEmptyString" },
+          "location": { "$ref": "#/$defs/nonEmptyString" },
+          "dates": { "$ref": "#/$defs/nonEmptyString" },
+          "summary": { "$ref": "#/$defs/nonEmptyString" },
+          "highlights": { "$ref": "#/$defs/stringList" },
+          "techStack": { "$ref": "#/$defs/nonEmptyString" },
+          "devOps": { "$ref": "#/$defs/nonEmptyString" }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "technologies", "description"],
+        "properties": {
+          "title": { "$ref": "#/$defs/nonEmptyString" },
+          "technologies": { "$ref": "#/$defs/stringList" },
+          "description": { "$ref": "#/$defs/nonEmptyString" }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "values"],
+        "properties": {
+          "category": { "$ref": "#/$defs/nonEmptyString" },
+          "values": { "$ref": "#/$defs/stringList" }
+        }
+      }
+    },
+    "awards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "description"],
+        "properties": {
+          "title": { "$ref": "#/$defs/nonEmptyString" },
+          "description": { "$ref": "#/$defs/nonEmptyString" }
+        }
+      }
+    },
+    "footer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["home", "resume"],
+      "properties": {
+        "home": { "$ref": "#/$defs/nonEmptyString" },
+        "resume": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "publicPath": { "type": "string", "minLength": 1, "pattern": "^(?!https?:|/|\\.\\./)" },
+    "stringList": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/nonEmptyString" }
+    }
+  }
+}

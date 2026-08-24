@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if pageType == "resume" %}{{ portfolio.resumePage.title }}{% elif pageType == "notFound" %}{{ portfolio.notFoundPage.title }}{% else %}{{ portfolio.site.title }}{% endif %}</title>
+  <link rel="icon" href="{{ portfolio.site.favicon }}" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  {% if pageType == "home" %}<meta name="description" content="{{ portfolio.site.description }}">{% endif %}
+</head>
+<body{% if bodyId %} id="{{ bodyId }}"{% endif %}{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+  {% if showNavigation %}{% include "components/navigation.njk" %}{% endif %}
+  {{ content | safe }}
+  {% if includeScripts %}<script src="assets/js/app.js"></script>{% endif %}
+</body>
+</html>
