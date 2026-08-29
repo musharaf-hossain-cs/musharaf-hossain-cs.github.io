@@ -317,6 +317,17 @@ button { font: inherit; }
 .award-item h3 { margin: 0; font-size: 1.25rem; }
 .award-item p { margin: 7px 0 0; color: var(--ink-soft); }
 
+@media (min-width: 768px) {
+  .research-card .card-description,
+  .education-description,
+  .project-card .card-description,
+  .hero-more-copy p {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: none;
+  }
+}
+
 .page-heading { max-width: 850px; padding: clamp(80px, 10vw, 140px) 0 54px; }
 .page-heading .section-index { margin-bottom: 22px; }
 .page-heading > p:not(.section-index) { max-width: 650px; margin: 22px 0 28px; color: var(--ink-soft); }
