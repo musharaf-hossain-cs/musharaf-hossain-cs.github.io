@@ -104,6 +104,7 @@ button { font: inherit; }
   place-items: center;
   width: 42px;
   aspect-ratio: 1;
+  overflow: hidden;
   border-radius: 50%;
   background: var(--ink);
   color: var(--paper);
@@ -111,6 +112,7 @@ button { font: inherit; }
   font-weight: 700;
   letter-spacing: -0.04em;
 }
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; }
 .brand-copy { display: grid; line-height: 1.2; }
 .brand-copy strong { font-size: 0.92rem; letter-spacing: -0.01em; }
 .brand-copy span { margin-top: 3px; color: var(--ink-faint); font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; }
