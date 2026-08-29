@@ -178,7 +178,7 @@ button { font: inherit; }
   gap: clamp(56px, 8vw, 120px);
   align-items: center;
   min-height: calc(100svh - 80px);
-  padding-block: clamp(72px, 10vw, 140px);
+  padding-block: clamp(52px, 7vw, 96px) clamp(72px, 10vw, 140px);
 }
 .hero::after {
   content: "01 / Profile";
@@ -363,7 +363,7 @@ button { font: inherit; }
   .nav-email { display: inline-flex; align-items: center; }
   .menu-toggle[aria-expanded="true"] .menu-icon i:first-child { transform: translateY(3.25px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] .menu-icon i:last-child { transform: translateY(-3.25px) rotate(-45deg); }
-  .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 70px 96px; }
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 52px 96px; }
   .hero-copy { order: 2; }
   .hero-portrait { width: min(68vw, 380px); }
   .portrait-frame img { aspect-ratio: 1 / 1.12; }
@@ -390,7 +390,7 @@ button { font: inherit; }
   .brand-copy span { display: none; }
   .nav-actions { flex-wrap: wrap; }
   .nav-actions .button { flex: 1; }
-  .hero { gap: 46px; padding-top: 42px; }
+  .hero { gap: 34px; padding-top: 32px; }
   .hero-portrait { width: min(82vw, 330px); }
   .hero h1 { font-size: clamp(2.75rem, 11vw, 3rem); }
   .hero-contact { grid-template-columns: 1fr; }
