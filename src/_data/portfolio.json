@@ -80,8 +80,8 @@
         "Introduction to Bioinformatics",
         "Computer Architecture",
         "Microprocessors",
-        "Microcontrollers & Embedded Systems",
         "Compiler Design",
+        "Microcontrollers & Embedded Systems",
         "Operating Systems",
         "Theory of Computation",
         "Performance Database Systems",
@@ -163,12 +163,70 @@
     }
   ],
   "skills": [
-    { "category": "Languages", "values": ["C/C++", "C#", "Java", "Python", "JavaScript", "TypeScript", "HTML/CSS", "Assembly", "LaTeX"] },
-    { "category": "Frameworks", "values": [".NET", "Entity Framework", "ReactJS", "VueJS", "NodeJS", "Django", "Bootstrap", "jQuery"] },
-    { "category": "Cloud & DevOps", "values": ["Azure DevOps", "Azure Service Bus", "Event Bus", "Azure Key Vault", "Application Insights", "Blob Storage"] },
-    { "category": "Databases", "values": ["Azure SQL", "MS SQL Server", "Cosmos DB", "Oracle Database", "MySQL"] },
-    { "category": "Libraries", "values": ["scikit-learn", "Pandas", "Matplotlib"] },
-    { "category": "Misc", "values": ["Git", "Docker", "Shell Scripting", "IIS Server", "SSRS", "REST APIs", "Microsoft Office"] }
+    {
+      "category": "Languages",
+      "values": [
+        "C/C++",
+        "C#",
+        "Java",
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "HTML/CSS",
+        "Assembly",
+        "LaTeX"
+      ]
+    },
+    {
+      "category": "Frameworks",
+      "values": [
+        ".NET",
+        "Entity Framework",
+        "ReactJS",
+        "VueJS",
+        "NodeJS",
+        "Django",
+        "Bootstrap",
+        "jQuery"
+      ]
+    },
+    {
+      "category": "Cloud & DevOps",
+      "values": [
+        "Azure DevOps",
+        "Azure Service Bus",
+        "Event Bus",
+        "Azure Key Vault",
+        "Application Insights",
+        "Blob Storage"
+      ]
+    },
+    {
+      "category": "Databases",
+      "values": [
+        "Azure SQL",
+        "MS SQL Server",
+        "Cosmos DB",
+        "Oracle Database",
+        "MySQL"
+      ]
+    },
+    {
+      "category": "Libraries",
+      "values": ["scikit-learn", "Pandas", "Matplotlib"]
+    },
+    {
+      "category": "Misc",
+      "values": [
+        "Git",
+        "Docker",
+        "Shell Scripting",
+        "IIS Server",
+        "SSRS",
+        "REST APIs",
+        "Microsoft Office"
+      ]
+    }
   ],
   "awards": [
     {
