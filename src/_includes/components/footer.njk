@@ -1,6 +1,18 @@
-<footer class="footer">
-  <div class="footer-inner">
-    <p>{{ portfolio.footer[footerVariant] }}</p>
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+<footer class="site-footer violet" id="contact" tabindex="-1" aria-labelledby="contact-title">
+  <div class="shell">
+    <div class="footer-content">
+      <div>
+        <h2 id="contact-title">Contact</h2>
+        <a class="email-address" href="mailto:{{ portfolio.site.email }}">{{ portfolio.site.email }}</a>
+      </div>
+      <div class="actions">
+        <a class="button button-outline" href="tel:{{ portfolio.site.phone | replace(' ', '') }}">{{ portfolio.site.phone }}</a>
+        <a class="button button-primary" href="/resume.html">{{ portfolio.navigationActions.resume }} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p>{{ portfolio.footer.home if pageType == "home" else portfolio.footer.resume }}</p>
+      <a href="#page-top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
   </div>
 </footer>

@@ -1,33 +1,36 @@
-<header class="site-header" data-header>
-  <nav class="nav shell" aria-label="Primary navigation">
-    <a href="{{ navPrefix }}#top" class="brand" aria-label="{{ portfolio.site.name }} — home">
-      <span class="brand-mark" aria-hidden="true">
-        <img src="{{ portfolio.site.brandImage }}" alt="">
-      </span>
-      <span class="brand-copy">
-        <strong>{{ portfolio.site.name }}</strong>
-        <span>Engineer · Researcher</span>
-      </span>
-    </a>
-
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu>
-      <span class="menu-label">Menu</span>
-      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Primary navigation">
+    <a href="{{ navPrefix }}#top" class="brand">{{ portfolio.site.name }}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu hidden>
+      Menu <span aria-hidden="true" class="menu-icon"></span>
     </button>
 
-    <div class="nav-panel" id="nav-panel" data-nav-panel>
-      <div class="nav-links">
-        {% for item in portfolio.navigation %}
-          <a href="{{ navPrefix }}{{ item.href }}" class="navlink">{{ item.label }}</a>
+    <div id="nav-panel" class="nav-panel">
+      {% set sectionOrder = ["#top", "#research", "#projects", "#experience", "#education", "#awards", "#skills", "#contact"] %}
+      <ul class="nav-links" role="list">
+        {% for fragment in sectionOrder %}
+          {% for item in portfolio.navigation %}
+            {% if item.href == fragment %}
+              <li><a href="{{ navPrefix }}{{ fragment }}">{{ item.label }}</a></li>
+            {% endif %}
+          {% endfor %}
+          {% if fragment == "#awards" %}
+            <li><a href="{{ navPrefix }}{{ fragment }}">Awards</a></li>
+          {% elif fragment == "#contact" %}
+            <li><a href="{{ navPrefix }}{{ fragment }}">Contact</a></li>
+          {% endif %}
         {% endfor %}
-        <a href="resume.html" class="navlink{% if activeResume %} is-active{% endif %}"{% if activeResume %} aria-current="page"{% endif %}>{{ portfolio.navigationActions.resume }}</a>
-      </div>
+      </ul>
       <div class="nav-actions">
-        <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" data-theme-toggle>
-          <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb"></span></span>
-        </button>
-        <a href="mailto:{{ portfolio.site.email }}" class="nav-email">{{ portfolio.navigationActions.email }}</a>
-        <a href="{{ portfolio.site.resumePath }}" class="button button-primary" target="_blank" rel="noopener">{{ portfolio.navigationActions.download }}</a>
+        <a class="button button-primary" href="/resume.html"{% if pageType == "resume" %} aria-current="page"{% endif %}>{{ portfolio.navigationActions.resume }} <span aria-hidden="true">↗</span></a>
+        <div class="appearance" data-appearance hidden>
+          <span class="appearance-icon" aria-hidden="true"></span>
+          <select aria-label="Appearance" data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
       </div>
     </div>
   </nav>

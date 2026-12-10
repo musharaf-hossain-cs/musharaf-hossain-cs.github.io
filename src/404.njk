@@ -2,13 +2,13 @@
 layout: layouts/base.njk
 permalink: 404.html
 pageType: notFound
-showNavigation: false
-includeScripts: false
-bodyClass: not-found
 ---
-<main class="not-found-page" id="main-content">
-  <p class="error-code">404</p>
-  <p class="section-index">Lost in the archive</p>
-  <h1>{{ portfolio.notFoundPage.heading }}</h1>
-  <p>{{ portfolio.notFoundPage.messagePrefix }} <a class="text-link" href="{{ portfolio.notFoundPage.homePath }}">{{ portfolio.notFoundPage.homeLabel }} <span aria-hidden="true">↗</span></a>.</p>
-</main>
+<section class="page-intro violet" aria-labelledby="error-title">
+  <div class="shell">
+    <p class="error-code">404</p>
+    <h1 id="error-title">{{ portfolio.notFoundPage.heading }}</h1>
+    <div class="actions">
+      <a class="button button-primary" href="{{ portfolio.notFoundPage.homePath }}">{{ portfolio.notFoundPage.messagePrefix }} {{ portfolio.notFoundPage.homeLabel }} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
