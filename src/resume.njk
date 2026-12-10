@@ -9,11 +9,17 @@ pageType: resume
     <p>A complete view of my academic background, engineering experience, research, and technical work.</p>
     <div class="actions">
       <a class="button button-primary" href="/{{ portfolio.site.resumePath }}" download>{{ portfolio.navigationActions.download }} <span aria-hidden="true">↓</span></a>
+      <a class="button button-outline" href="/{{ portfolio.site.resumePath }}">Open PDF <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </header>
 <div class="shell page-body">
-  <object data="/{{ portfolio.site.resumePath }}" type="application/pdf" width="100%" height="900">
-    <p><a class="button button-primary" href="/{{ portfolio.site.resumePath }}">{{ portfolio.resumePage.downloadFallback }}</a></p>
-  </object>
+  <details class="card pdf-preview" data-pdf-preview hidden>
+    <summary>Preview CV</summary>
+    <p><a class="standalone-link" href="/{{ portfolio.site.resumePath }}">{{ portfolio.resumePage.downloadFallback }} (PDF)</a></p>
+    <template>
+      <object data="/{{ portfolio.site.resumePath }}" type="application/pdf" aria-label="Resume PDF preview"></object>
+    </template>
+  </details>
+  <a class="standalone-link" href="/{{ portfolio.site.workCvPath }}">Open work CV (PDF) <span aria-hidden="true">↗</span></a>
 </div>

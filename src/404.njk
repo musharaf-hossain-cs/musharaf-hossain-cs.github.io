@@ -3,12 +3,14 @@ layout: layouts/base.njk
 permalink: 404.html
 pageType: notFound
 ---
-<section class="page-intro violet" aria-labelledby="error-title">
-  <div class="shell">
-    <p class="error-code">404</p>
-    <h1 id="error-title">{{ portfolio.notFoundPage.heading }}</h1>
-    <div class="actions">
-      <a class="button button-primary" href="{{ portfolio.notFoundPage.homePath }}">{{ portfolio.notFoundPage.messagePrefix }} {{ portfolio.notFoundPage.homeLabel }} <span aria-hidden="true">↗</span></a>
+<section class="shell error-page" aria-labelledby="error-title">
+  <div class="page-intro violet">
+    <div>
+      <p class="error-code">404</p>
+      <h1 id="error-title">{{ portfolio.notFoundPage.heading }}</h1>
+      <div class="actions">
+        <a class="button button-primary" href="{{ portfolio.notFoundPage.homePath }}">{{ portfolio.notFoundPage.messagePrefix }} {{ portfolio.notFoundPage.homeLabel }} <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
 </section>

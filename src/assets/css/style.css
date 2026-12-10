@@ -310,6 +310,48 @@ a:active { text-decoration-style: double; }
 .page-intro .actions { margin-block-start: 1.5rem; }
 .page-body { padding-block: 2rem var(--section-space); }
 
+.pdf-preview { max-inline-size: 60rem; margin-block-end: .75rem; }
+
+.pdf-preview summary {
+  min-block-size: 2.75rem;
+  padding-block: .5rem;
+  color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.pdf-preview summary:hover { text-decoration: underline; }
+
+.pdf-preview object {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(24rem, 70vh, 54rem);
+  margin-block-start: .75rem;
+  border: 1px solid var(--line);
+}
+
+.error-page { padding-block: var(--section-space); }
+
+.error-page .page-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-inline: clamp(1rem, 7vw, 6rem);
+  border-radius: var(--radius);
+}
+
+.error-page .page-intro::after {
+  position: absolute;
+  z-index: -1;
+  inset: -10rem -10rem auto auto;
+  inline-size: min(70%, 34rem);
+  aspect-ratio: 1;
+  border: 1px solid #ac97d966;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem #c8b0ff17, 0 0 0 4rem #c8b0ff0e;
+  content: "";
+}
+
 .error-code {
   margin-block-end: .75rem;
   color: var(--lime);

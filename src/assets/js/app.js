@@ -52,3 +52,13 @@ wideNavigation.addEventListener("change", (event) => {
     setMenuOpen(false);
   }
 });
+
+const preview = document.querySelector("[data-pdf-preview]");
+if (preview && navigator.pdfViewerEnabled !== false) {
+  const documentTemplate = preview.querySelector("template");
+  preview.hidden = false;
+  preview.addEventListener("toggle", () => {
+    if (!preview.open || !documentTemplate.isConnected) return;
+    documentTemplate.replaceWith(documentTemplate.content);
+  });
+}
