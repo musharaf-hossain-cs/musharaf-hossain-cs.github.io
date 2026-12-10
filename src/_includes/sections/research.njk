@@ -1,28 +1,22 @@
-{% macro researchArticle(item, lead = false) %}
-  <article class="research-card card{% if lead %} research-lead{% endif %}">
-    <h3>{{ item.title }}</h3>
-    <p class="metadata">{{ item.context }}</p>
-    <p>{{ item.description }}</p>
-
-    {% if item.publication %}
-      <div class="publication">
-        <p><strong>{{ portfolio.labels.publication }}</strong> {{ item.publication.citation }} <cite>{{ item.publication.venue }}</cite>, {{ item.publication.details }}</p>
-        <a class="standalone-link" href="{{ item.publication.url }}">DOI {{ item.publication.doi }} <span aria-hidden="true">↗</span></a>
-      </div>
-    {% endif %}
-  </article>
-{% endmacro %}
-
 <section class="portfolio-section" id="research" tabindex="-1" aria-labelledby="research-title">
   <h2 id="research-title">{{ portfolio.sectionHeadings.research }}</h2>
   <div class="research-grid">
-    {{ researchArticle(portfolio.research[0], portfolio.research.length > 1) }}
-    {% if portfolio.research.length > 1 %}
-      <div class="research-stack">
-        {% for item in portfolio.research %}
-          {% if not loop.first %}{{ researchArticle(item) }}{% endif %}
-        {% endfor %}
-      </div>
-    {% endif %}
+    {% for item in portfolio.research %}
+      <article class="research-card card{% if loop.first %} research-lead{% endif %}">
+        <header>
+          <h3>{{ item.title }}</h3>
+          <p class="metadata">{{ item.context }}</p>
+        </header>
+        <div class="research-copy">
+          <p>{{ item.description }}</p>
+          {% if item.publication %}
+            <div class="publication">
+              <p><strong>{{ portfolio.labels.publication }}</strong> {{ item.publication.citation }} <cite>{{ item.publication.venue }}</cite>, {{ item.publication.details }}</p>
+              <a class="standalone-link" href="{{ item.publication.url }}">DOI {{ item.publication.doi }} <span aria-hidden="true">↗</span></a>
+            </div>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
   </div>
 </section>
