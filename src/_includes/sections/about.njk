@@ -1,39 +1,38 @@
-<section class="hero shell" id="top" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="eyebrow"><span></span>{{ portfolio.about.badge }}</p>
-    <h1 id="hero-title">{{ portfolio.about.heading }}</h1>
-    <div class="hero-intro">{{ portfolio.about.paragraphs[0].html | safe }}</div>
-
-    <details class="hero-more">
-      <summary>More about my work and research</summary>
-      <div class="hero-more-copy">
-        {% for paragraph in portfolio.about.paragraphs %}
-          {% if not loop.first %}<p>{{ paragraph.html | safe }}</p>{% endif %}
-        {% endfor %}
+<section id="top" tabindex="-1" aria-labelledby="intro-title">
+  <div class="intro violet">
+    <div class="shell intro-grid">
+      <div class="intro-copy">
+        <h1 id="intro-title">{{ portfolio.about.heading }}</h1>
+        <p class="intro-role">{{ portfolio.about.badge }}</p>
+        <div class="actions">
+          <a class="button button-primary" href="/resume.html">Read CV <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="mailto:{{ portfolio.site.email }}">{{ portfolio.navigationActions.email }} <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-    </details>
 
-    <div class="hero-actions">
-      <a class="button button-primary" href="#research">Explore my research <span aria-hidden="true">↘</span></a>
-      <a class="button button-quiet" href="mailto:{{ portfolio.site.email }}">Start a conversation</a>
+      <div class="portrait-frame">
+        <picture>
+          {% if portfolio.site.profileImage == "assets/img/profile.jpg" %}
+            <source type="image/webp" srcset="/assets/img/profile-320.webp 320w, /assets/img/profile-640.webp 640w, /assets/img/profile-960.webp 960w"
+                    sizes="(min-width: 1280px) 368px, (min-width: 1024px) 29vw, (min-width: 768px) 32vw, (min-width: 380px) 272px, calc(100vw - 56px)">
+          {% endif %}
+          <img src="/{{ portfolio.site.profileImage }}" alt="Portrait of {{ portfolio.site.name }}" width="1693" height="1693" fetchpriority="high">
+        </picture>
+      </div>
     </div>
-
-    <dl class="hero-contact" aria-label="Contact details">
-      <div><dt>Email</dt><dd><a href="mailto:{{ portfolio.site.email }}">{{ portfolio.site.email }}</a></dd></div>
-      <div><dt>Phone</dt><dd><a href="tel:{{ portfolio.site.phone | replace(' ', '') }}">{{ portfolio.site.phone }}</a></dd></div>
-    </dl>
   </div>
 
-  <figure class="hero-portrait">
-    <div class="portrait-frame">
-      <picture>
-        {% if portfolio.site.profileImage == "assets/img/profile.jpg" %}
-          <source type="image/webp" srcset="/assets/img/profile-320.webp 320w, /assets/img/profile-640.webp 640w, /assets/img/profile-960.webp 960w"
-                  sizes="(min-width: 1264px) 384px, (min-width: 768px) 30vw, (min-width: 360px) 320px, calc(100vw - 32px)">
-        {% endif %}
-        <img src="/{{ portfolio.site.profileImage }}" alt="Portrait of {{ portfolio.site.name }}" width="1693" height="1693" fetchpriority="high">
-      </picture>
+  <div class="about">
+    <div class="shell about-grid">
+      <div class="biography">
+        {% for paragraph in portfolio.about.paragraphs %}
+          <p>{{ paragraph.html | safe }}</p>
+        {% endfor %}
+      </div>
+      <div class="about-phone">
+        <p class="metadata">Phone</p>
+        <a href="tel:{{ portfolio.site.phone | replace(' ', '') }}">{{ portfolio.site.phone }}</a>
+      </div>
     </div>
-    <figcaption><span>Based in Dhaka</span><span>Open to research collaboration</span></figcaption>
-  </figure>
+  </div>
 </section>

@@ -5,11 +5,13 @@ pageType: home
 ---
 {% include "sections/about.njk" %}
 
-<div class="shell main-content">
+<div class="shell portfolio">
   {% include "sections/research.njk" %}
-  {% include "sections/education.njk" %}
-  {% include "sections/experience.njk" %}
   {% include "sections/projects.njk" %}
+  {% include "sections/experience.njk" %}
+  <div class="credentials-grid">
+    {% include "sections/education.njk" %}
+    {% include "sections/awards.njk" %}
+  </div>
   {% include "sections/skills.njk" %}
-  {% include "sections/awards.njk" %}
 </div>

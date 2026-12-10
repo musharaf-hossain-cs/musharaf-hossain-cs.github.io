@@ -1,14 +1,10 @@
-<section class="portfolio-section awards-section" id="awards" aria-labelledby="awards-title">
-  <header class="section-heading">
-    <p class="section-index">07 / Recognition</p>
-    <div><h2 id="awards-title">{{ portfolio.sectionHeadings.awards }}</h2></div>
-  </header>
-
-  <div class="award-list card reveal">
+<section class="portfolio-section" id="awards" tabindex="-1" aria-labelledby="awards-title">
+  <h2 id="awards-title">{{ portfolio.sectionHeadings.awards }}</h2>
+  <div class="awards-list card">
     {% for award in portfolio.awards %}
-      <article class="award-item">
-        <span aria-hidden="true">0{{ loop.index }}</span>
-        <div><h3>{{ award.title }}</h3><p>{{ award.description }}</p></div>
+      <article>
+        <h3>{{ award.title }}</h3>
+        <p>{{ award.description }}</p>
       </article>
     {% endfor %}
   </div>

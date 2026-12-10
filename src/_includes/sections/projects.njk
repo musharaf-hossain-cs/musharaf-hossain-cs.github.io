@@ -1,21 +1,16 @@
-<section class="portfolio-section projects-section" id="projects" aria-labelledby="projects-title">
-  <header class="section-heading">
-    <p class="section-index">05 / Projects</p>
-    <div>
-      <h2 id="projects-title">{{ portfolio.sectionHeadings.projects }}</h2>
-      <p>Applied systems spanning product engineering, deep learning, networking, and commerce.</p>
-    </div>
-  </header>
-
+<section class="portfolio-section" id="projects" tabindex="-1" aria-labelledby="projects-title">
+  <h2 id="projects-title">{{ portfolio.sectionHeadings.projects }}</h2>
   <div class="project-grid">
     {% for project in portfolio.projects %}
-      <article class="project-card card reveal">
-        <div class="project-topline"><span>Project / 0{{ loop.index }}</span><span aria-hidden="true">↗</span></div>
+      <article class="project-card card">
         <h3>{{ project.title }}</h3>
-        <p class="card-description">{{ project.description }}</p>
-        <ul class="tag-list" aria-label="Technologies">
+        <p>{{ project.description }}</p>
+        <ul class="tag-list" role="list" aria-label="Technologies">
           {% for technology in project.technologies %}<li>{{ technology }}</li>{% endfor %}
         </ul>
+        {% if project.url %}
+          <a class="standalone-link" href="{{ project.url }}" aria-label="View project: {{ project.title }}">View project <span aria-hidden="true">↗</span></a>
+        {% endif %}
       </article>
     {% endfor %}
   </div>

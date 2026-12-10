@@ -1,29 +1,21 @@
-<section class="portfolio-section experience-section" id="experience" aria-labelledby="experience-title">
-  <header class="section-heading">
-    <p class="section-index">04 / Experience</p>
-    <div>
-      <h2 id="experience-title">{{ portfolio.sectionHeadings.experience }}</h2>
-      <p>Building dependable software across cloud-native platforms, enterprise systems, and full-stack products.</p>
-    </div>
-  </header>
-
+<section class="portfolio-section" id="experience" tabindex="-1" aria-labelledby="experience-title">
+  <h2 id="experience-title">{{ portfolio.sectionHeadings.experience }}</h2>
   <div class="experience-list">
     {% for item in portfolio.experience %}
-      <article class="experience-item reveal">
-        <div class="experience-meta">
-          <span class="timeline-dot" aria-hidden="true"></span>
-          <p>{{ item.dates }}</p>
-          <p>{{ item.location }}</p>
-        </div>
-        <div class="experience-body card">
-          <p class="card-context">{{ item.company }}</p>
+      <article class="experience-row">
+        <header>
           <h3>{{ item.role }}</h3>
-          {% if item.highlights %}
-            <ul class="impact-list">
+          <p class="employer">{{ item.company }}</p>
+          <p class="metadata">{{ item.location }}</p>
+          <p class="metadata">{{ item.dates }}</p>
+        </header>
+        <div class="experience-details">
+          {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+          {% if item.highlights.length %}
+            <ul>
               {% for highlight in item.highlights %}<li>{{ highlight }}</li>{% endfor %}
             </ul>
           {% endif %}
-          {% if item.summary %}<p class="card-description">{{ item.summary }}</p>{% endif %}
           <div class="stack-note">
             <p><strong>{{ portfolio.labels.techStack }}</strong> {{ item.techStack }}</p>
             {% if item.devOps %}<p><strong>{{ portfolio.labels.devOps }}</strong> {{ item.devOps }}</p>{% endif %}
