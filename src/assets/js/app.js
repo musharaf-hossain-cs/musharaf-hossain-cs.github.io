@@ -23,14 +23,22 @@ themeSelect.addEventListener("change", () => {
 
 const menu = document.querySelector("[data-menu]");
 const navigation = menu.closest("nav");
+const header = navigation.closest(".site-header");
 const panel = document.getElementById(menu.getAttribute("aria-controls"));
 const wideNavigation = window.matchMedia("(min-width: 75rem)");
 const isMenuOpen = () => menu.getAttribute("aria-expanded") === "true";
 const setMenuOpen = (open) => menu.setAttribute("aria-expanded", String(open));
 
 menu.hidden = false;
+new ResizeObserver(() => {
+  root.style.setProperty("--header-height", `${header.getBoundingClientRect().height}px`);
+}).observe(header);
+
 menu.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
-navigation.addEventListener("keydown", (event) => {
+navigation.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !navigation.contains(event.relatedTarget)) setMenuOpen(false);
+});
+document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape" || wideNavigation.matches || !isMenuOpen()) return;
   event.preventDefault();
   setMenuOpen(false);

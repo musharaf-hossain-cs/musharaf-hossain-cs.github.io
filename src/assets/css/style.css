@@ -16,6 +16,8 @@
 
 :root {
   color-scheme: light dark;
+  scroll-padding-block-start: var(--header-height);
+  --header-height: calc(4rem + 1px);
   --canvas: light-dark(#f8f7fd, #151021);
   --surface: light-dark(#ffffff, #20182e);
   --tint: light-dark(#eee9ff, #2d2145);
@@ -150,8 +152,8 @@ a:active { text-decoration-style: double; }
 .button:active, .button[aria-current="page"] { text-decoration: underline; }
 
 .skip-link {
-  position: absolute;
-  z-index: 1;
+  position: fixed;
+  z-index: 2;
   inset-block-start: .5rem;
   inset-inline-start: var(--gutter);
   padding: .625rem 1rem;
@@ -163,6 +165,9 @@ a:active { text-decoration-style: double; }
 .skip-link:not(:focus) { clip-path: inset(50%); }
 
 .site-header {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
   background: var(--surface);
   border-block-end: 1px solid var(--line);
 }
@@ -224,6 +229,26 @@ a:active { text-decoration-style: double; }
 }
 
 @media (width < 75rem) {
+  :root:has(.menu-toggle[hidden]) {
+    --header-height: min(20rem, 50dvh);
+  }
+
+  .site-header:has(.menu-toggle[hidden]) {
+    max-block-size: var(--header-height);
+    overflow-y: auto;
+  }
+
+  .menu-toggle:not([hidden]) ~ .nav-panel {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-block-size: calc(100dvh - var(--header-height) - .5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .75rem var(--gutter);
+    background: var(--surface);
+    border-block-end: 1px solid var(--line);
+  }
+
   .menu-toggle:not([hidden])[aria-expanded="false"] ~ .nav-panel { display: none; }
 }
 
